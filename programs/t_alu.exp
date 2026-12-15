@@ -1,0 +1,25 @@
+//
+
+// Expected results for t_alu.asm
+
+mem 200 8000    // 7FFF + 1 wraps
+mem 201 8002    // 1 - 7FFF
+mem 202 00F0    // AND
+mem 203 FFF0    // OR
+mem 204 0001    // -32768 < 1
+mem 205 0000    // 1 < -32768 is false
+mem 206 0000    // 32767 < 512 is false
+mem 207 0001    // 512 < 32767
+mem 208 0000    // 512 < 512 is false
+mem 209 FE00    // NEG 512
+mem 20A 5F90    // 300 * 300, low 16 bits
+
+reg 1 012C      // 300
+reg 2 0001
+reg 4 FE00
+reg 5 0200
+reg 6 FE00      // MOV
+
+pc 047
+
+

@@ -1,0 +1,14 @@
+
+
+// Expected results for f_arith.asm (half precision hex)
+
+mem 200 3E00    // a = 1.5
+mem 201 4080    // b = 2.25
+mem 202 4380    // a + b = 3.75
+mem 203 42C0    // a * b = 3.375
+mem 204 BA00    // a - b = -0.75
+mem 205 0001    // a < b is true
+mem 206 0000    // b < a is false
+reg 4 BE00      // -a
+pc 032
+

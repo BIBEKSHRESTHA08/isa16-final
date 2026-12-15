@@ -1,0 +1,16 @@
+
+
+
+
+// Expected results for t_mem.asm
+// sum = 10 - 3 + 7 + 256 + 25 = 295 = 0x0127
+
+reg 2 000A      // arr[0]
+reg 5 0019      // arr[4] via -1 offset
+reg 6 0127      // sum
+mem 205 0127    // 0(R4)
+mem 224 0127    // 31(R4)
+mem 1E5 0127    // -32(R4)
+pc 032
+
+

@@ -1,0 +1,14 @@
+
+
+// Expected results for c_loops.asm
+
+mem 200 000F    // sum = 15
+mem 201 0051    // prod = 81
+
+reg 1 0006      // i stopped at 6
+reg 6 0004      // j stopped at 4
+
+pc 036
+
+
+

@@ -1,0 +1,12 @@
+
+
+
+// Expected results for c_arith.asm
+
+mem 204 0006    // x
+mem 205 0005    // y
+mem 206 0007    // z
+mem 207 FFFC    // w = -4
+
+pc 030
+

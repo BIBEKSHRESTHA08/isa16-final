@@ -1,0 +1,13 @@
+
+
+
+
+// Expected results for t_r0.asm
+
+reg 1 1234
+reg 2 0000      // R0 + R0
+reg 3 0005      // R0 + 5
+
+pc 028
+
+

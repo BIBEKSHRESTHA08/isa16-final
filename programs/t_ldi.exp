@@ -1,0 +1,15 @@
+
+
+// Expected results for t_ldi.asm
+
+reg 1 CDEF
+reg 2 001F      // 31
+reg 3 FFE0      // -32
+reg 4 0020      // 32
+reg 5 8000
+reg 6 FFFF
+reg 7 FFFF      // -1
+
+pc 02C
+
+

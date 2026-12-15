@@ -1,0 +1,12 @@
+
+
+// Expected results for t_call.asm
+
+reg 1 0025      // 37
+reg 4 000A      // 10
+reg 5 002F      // 47
+reg 6 0400      // stack pointer back where it started
+mem 3FF 0026    // return address that was pushed
+pc 027
+
+

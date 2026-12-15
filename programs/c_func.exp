@@ -1,0 +1,15 @@
+
+
+// Expected results for c_func.asm
+
+mem 200 0016    // u = 22 (after swap)
+mem 201 000B    // v = 11 (after swap)
+mem 202 0026    // s = 38 (by value)
+mem 203 02D0    // f = 720 (6!, recursion)
+
+reg 1 02D0      // return value of fact
+reg 6 0400      // stack pointer back to the start
+
+pc 02E
+
+

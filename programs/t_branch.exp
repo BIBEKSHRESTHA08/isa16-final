@@ -1,0 +1,10 @@
+
+
+// Expected results for t_branch.asm
+// R1 = 1 + 2 + 4 + 8 = 15 (the +30 must be skipped)
+
+reg 1 000F
+reg 3 0180      // address of far
+reg 4 0029      // address of back
+pc 02A
+

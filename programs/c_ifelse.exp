@@ -1,0 +1,10 @@
+
+
+// Expected results for c_ifelse.asm
+
+mem 202 0009    // max = 9
+mem 203 0001    // x = 1
+
+pc 02F
+
+

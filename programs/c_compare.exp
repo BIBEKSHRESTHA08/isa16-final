@@ -1,0 +1,33 @@
+
+
+// Expected results for c_compare.asm
+// order in each group:  ==  !=  <  <=  >  >=
+
+// a = -5, b = 3
+mem 200 0000
+mem 201 0001
+mem 202 0001
+mem 203 0001
+mem 204 0000
+mem 205 0000
+
+// a = 3, b = 3
+mem 206 0001
+mem 207 0000
+mem 208 0000
+mem 209 0001
+mem 20A 0000
+mem 20B 0001
+
+// a = 3, b = -5
+mem 20C 0000
+mem 20D 0001
+mem 20E 0000
+mem 20F 0000
+mem 210 0001
+mem 211 0001
+
+pc 02E
+
+
+

@@ -1,0 +1,603 @@
+Analysis & Synthesis report for fpga_top
+Mon Nov 30 12:34:26 2026
+Quartus Prime Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Parallel Compilation
+  5. Analysis & Synthesis Source Files Read
+  6. Analysis & Synthesis Resource Usage Summary
+  7. Analysis & Synthesis Resource Utilization by Entity
+  8. Analysis & Synthesis DSP Block Usage Summary
+  9. Registers Removed During Synthesis
+ 10. General Register Statistics
+ 11. Inverted Register Statistics
+ 12. Multiplexer Restructuring Statistics (Restructuring Performed)
+ 13. Parameter Settings for Inferred Entity Instance: isa16_top:cpu|alu:alu_unit|lpm_mult:Mult0
+ 14. Parameter Settings for Inferred Entity Instance: isa16_top:cpu|fpu:fpu_unit|lpm_mult:Mult0
+ 15. lpm_mult Parameter Settings by Entity Instance
+ 16. Post-Synthesis Netlist Statistics for Top Partition
+ 17. Elapsed Time Per Partition
+ 18. Analysis & Synthesis Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2025  Altera Corporation. All rights reserved.
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, the Altera Quartus Prime License Agreement,
+the Altera IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Altera and sold by Altera or its authorized distributors.  Please
+refer to the Altera Software License Subscription Agreements 
+on the Quartus Prime software download page.
+
+
+
++--------------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                         ;
++------------------------------------+-------------------------------------------------+
+; Analysis & Synthesis Status        ; Successful - Mon Nov 30 12:34:25 2026           ;
+; Quartus Prime Version              ; 25.1std.0 Build 1129 10/21/2025 SC Lite Edition ;
+; Revision Name                      ; fpga_top                                        ;
+; Top-level Entity Name              ; fpga_top                                        ;
+; Family                             ; Cyclone IV E                                    ;
+; Total logic elements               ; 30,318                                          ;
+;     Total combinational functions  ; 13,840                                          ;
+;     Dedicated logic registers      ; 16,522                                          ;
+; Total registers                    ; 16522                                           ;
+; Total pins                         ; 96                                              ;
+; Total virtual pins                 ; 0                                               ;
+; Total memory bits                  ; 0                                               ;
+; Embedded Multiplier 9-bit elements ; 4                                               ;
+; Total PLLs                         ; 0                                               ;
++------------------------------------+-------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                              ;
++------------------------------------------------------------------+--------------------+--------------------+
+; Option                                                           ; Setting            ; Default Value      ;
++------------------------------------------------------------------+--------------------+--------------------+
+; Device                                                           ; EP4CE115F29C7      ;                    ;
+; Top-level entity name                                            ; fpga_top           ; fpga_top           ;
+; Family name                                                      ; Cyclone IV E       ; Cyclone V          ;
+; Use smart compilation                                            ; Off                ; Off                ;
+; Enable parallel Assembler and Timing Analyzer during compilation ; On                 ; On                 ;
+; Enable compact report table                                      ; Off                ; Off                ;
+; Restructure Multiplexers                                         ; Auto               ; Auto               ;
+; Create Debugging Nodes for IP Cores                              ; Off                ; Off                ;
+; Preserve fewer node names                                        ; On                 ; On                 ;
+; Intel FPGA IP Evaluation Mode                                    ; Enable             ; Enable             ;
+; Verilog Version                                                  ; Verilog_2001       ; Verilog_2001       ;
+; VHDL Version                                                     ; VHDL_1993          ; VHDL_1993          ;
+; State Machine Processing                                         ; Auto               ; Auto               ;
+; Safe State Machine                                               ; Off                ; Off                ;
+; Extract Verilog State Machines                                   ; On                 ; On                 ;
+; Extract VHDL State Machines                                      ; On                 ; On                 ;
+; Ignore Verilog initial constructs                                ; Off                ; Off                ;
+; Iteration limit for constant Verilog loops                       ; 5000               ; 5000               ;
+; Iteration limit for non-constant Verilog loops                   ; 250                ; 250                ;
+; Add Pass-Through Logic to Inferred RAMs                          ; On                 ; On                 ;
+; Infer RAMs from Raw Logic                                        ; On                 ; On                 ;
+; Parallel Synthesis                                               ; On                 ; On                 ;
+; DSP Block Balancing                                              ; Auto               ; Auto               ;
+; NOT Gate Push-Back                                               ; On                 ; On                 ;
+; Power-Up Don't Care                                              ; On                 ; On                 ;
+; Remove Redundant Logic Cells                                     ; Off                ; Off                ;
+; Remove Duplicate Registers                                       ; On                 ; On                 ;
+; Ignore CARRY Buffers                                             ; Off                ; Off                ;
+; Ignore CASCADE Buffers                                           ; Off                ; Off                ;
+; Ignore GLOBAL Buffers                                            ; Off                ; Off                ;
+; Ignore ROW GLOBAL Buffers                                        ; Off                ; Off                ;
+; Ignore LCELL Buffers                                             ; Off                ; Off                ;
+; Ignore SOFT Buffers                                              ; On                 ; On                 ;
+; Limit AHDL Integers to 32 Bits                                   ; Off                ; Off                ;
+; Optimization Technique                                           ; Balanced           ; Balanced           ;
+; Carry Chain Length                                               ; 70                 ; 70                 ;
+; Auto Carry Chains                                                ; On                 ; On                 ;
+; Auto Open-Drain Pins                                             ; On                 ; On                 ;
+; Perform WYSIWYG Primitive Resynthesis                            ; Off                ; Off                ;
+; Auto ROM Replacement                                             ; On                 ; On                 ;
+; Auto RAM Replacement                                             ; On                 ; On                 ;
+; Auto DSP Block Replacement                                       ; On                 ; On                 ;
+; Auto Shift Register Replacement                                  ; Auto               ; Auto               ;
+; Allow Shift Register Merging across Hierarchies                  ; Auto               ; Auto               ;
+; Auto Clock Enable Replacement                                    ; On                 ; On                 ;
+; Strict RAM Replacement                                           ; Off                ; Off                ;
+; Allow Synchronous Control Signals                                ; On                 ; On                 ;
+; Force Use of Synchronous Clear Signals                           ; Off                ; Off                ;
+; Auto RAM Block Balancing                                         ; On                 ; On                 ;
+; Auto RAM to Logic Cell Conversion                                ; Off                ; Off                ;
+; Auto Resource Sharing                                            ; Off                ; Off                ;
+; Allow Any RAM Size For Recognition                               ; Off                ; Off                ;
+; Allow Any ROM Size For Recognition                               ; Off                ; Off                ;
+; Allow Any Shift Register Size For Recognition                    ; Off                ; Off                ;
+; Use LogicLock Constraints during Resource Balancing              ; On                 ; On                 ;
+; Ignore translate_off and synthesis_off directives                ; Off                ; Off                ;
+; Timing-Driven Synthesis                                          ; On                 ; On                 ;
+; Report Parameter Settings                                        ; On                 ; On                 ;
+; Report Source Assignments                                        ; On                 ; On                 ;
+; Report Connectivity Checks                                       ; On                 ; On                 ;
+; Ignore Maximum Fan-Out Assignments                               ; Off                ; Off                ;
+; Synchronization Register Chain Length                            ; 2                  ; 2                  ;
+; Power Optimization During Synthesis                              ; Normal compilation ; Normal compilation ;
+; HDL message level                                                ; Level2             ; Level2             ;
+; Suppress Register Optimization Related Messages                  ; Off                ; Off                ;
+; Number of Removed Registers Reported in Synthesis Report         ; 5000               ; 5000               ;
+; Number of Swept Nodes Reported in Synthesis Report               ; 5000               ; 5000               ;
+; Number of Inverted Registers Reported in Synthesis Report        ; 100                ; 100                ;
+; Clock MUX Protection                                             ; On                 ; On                 ;
+; Auto Gated Clock Conversion                                      ; Off                ; Off                ;
+; Block Design Naming                                              ; Auto               ; Auto               ;
+; SDC constraint protection                                        ; Off                ; Off                ;
+; Synthesis Effort                                                 ; Auto               ; Auto               ;
+; Shift Register Replacement - Allow Asynchronous Clear Signal     ; On                 ; On                 ;
+; Pre-Mapping Resynthesis Optimization                             ; Off                ; Off                ;
+; Analysis & Synthesis Message Level                               ; Medium             ; Medium             ;
+; Disable Register Merging Across Hierarchies                      ; Auto               ; Auto               ;
+; Resource Aware Inference For Block RAM                           ; On                 ; On                 ;
++------------------------------------------------------------------+--------------------+--------------------+
+
+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 20          ;
+; Maximum allowed            ; 12          ;
+;                            ;             ;
+; Average used               ; 1.01        ;
+; Maximum used               ; 12          ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     Processor 1            ; 100.0%      ;
+;     Processor 2            ;   0.1%      ;
+;     Processor 3            ;   0.1%      ;
+;     Processor 4            ;   0.1%      ;
+;     Processor 5            ;   0.1%      ;
+;     Processor 6            ;   0.1%      ;
+;     Processor 7            ;   0.1%      ;
+;     Processor 8            ;   0.1%      ;
+;     Processors 9-12        ;   0.1%      ;
++----------------------------+-------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                                                              ;
++----------------------------------+-----------------+---------------------------------------------+------------------------------------------------------------------------+---------+
+; File Name with User-Entered Path ; Used in Netlist ; File Type                                   ; File Name with Absolute Path                                           ; Library ;
++----------------------------------+-----------------+---------------------------------------------+------------------------------------------------------------------------+---------+
+; fpga/seven_seg.sv                ; yes             ; User SystemVerilog HDL File                 ; C:/bs0207isa/isa16_fpga/fpga/seven_seg.sv                              ;         ;
+; fpga/fpga_top.sv                 ; yes             ; User SystemVerilog HDL File                 ; C:/bs0207isa/isa16_fpga/fpga/fpga_top.sv                               ;         ;
+; src/regfile.sv                   ; yes             ; User SystemVerilog HDL File                 ; C:/bs0207isa/isa16_fpga/src/regfile.sv                                 ;         ;
+; src/isa16_top.sv                 ; yes             ; User SystemVerilog HDL File                 ; C:/bs0207isa/isa16_fpga/src/isa16_top.sv                               ;         ;
+; src/imem.sv                      ; yes             ; User SystemVerilog HDL File                 ; C:/bs0207isa/isa16_fpga/src/imem.sv                                    ;         ;
+; src/fpu.sv                       ; yes             ; User SystemVerilog HDL File                 ; C:/bs0207isa/isa16_fpga/src/fpu.sv                                     ;         ;
+; src/dmem.sv                      ; yes             ; User SystemVerilog HDL File                 ; C:/bs0207isa/isa16_fpga/src/dmem.sv                                    ;         ;
+; src/control.sv                   ; yes             ; User SystemVerilog HDL File                 ; C:/bs0207isa/isa16_fpga/src/control.sv                                 ;         ;
+; src/alu.sv                       ; yes             ; User SystemVerilog HDL File                 ; C:/bs0207isa/isa16_fpga/src/alu.sv                                     ;         ;
+; programs/prog_dmem.hex           ; yes             ; Auto-Found Hexadecimal (Intel-Format) File  ; C:/bs0207isa/isa16_fpga/programs/prog_dmem.hex                         ;         ;
+; programs/prog_imem.hex           ; yes             ; Auto-Found Hexadecimal (Intel-Format) File  ; C:/bs0207isa/isa16_fpga/programs/prog_imem.hex                         ;         ;
+; lpm_mult.tdf                     ; yes             ; Megafunction                                ; c:/altera_lite/25.1std/quartus/libraries/megafunctions/lpm_mult.tdf    ;         ;
+; aglobal251.inc                   ; yes             ; Megafunction                                ; c:/altera_lite/25.1std/quartus/libraries/megafunctions/aglobal251.inc  ;         ;
+; lpm_add_sub.inc                  ; yes             ; Megafunction                                ; c:/altera_lite/25.1std/quartus/libraries/megafunctions/lpm_add_sub.inc ;         ;
+; multcore.inc                     ; yes             ; Megafunction                                ; c:/altera_lite/25.1std/quartus/libraries/megafunctions/multcore.inc    ;         ;
+; bypassff.inc                     ; yes             ; Megafunction                                ; c:/altera_lite/25.1std/quartus/libraries/megafunctions/bypassff.inc    ;         ;
+; altshift.inc                     ; yes             ; Megafunction                                ; c:/altera_lite/25.1std/quartus/libraries/megafunctions/altshift.inc    ;         ;
+; db/mult_7dt.tdf                  ; yes             ; Auto-Generated Megafunction                 ; C:/bs0207isa/isa16_fpga/db/mult_7dt.tdf                                ;         ;
+; db/mult_sct.tdf                  ; yes             ; Auto-Generated Megafunction                 ; C:/bs0207isa/isa16_fpga/db/mult_sct.tdf                                ;         ;
++----------------------------------+-----------------+---------------------------------------------+------------------------------------------------------------------------+---------+
+
+
++------------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary                ;
++---------------------------------------------+--------------+
+; Resource                                    ; Usage        ;
++---------------------------------------------+--------------+
+; Estimated Total logic elements              ; 30,318       ;
+;                                             ;              ;
+; Total combinational functions               ; 13840        ;
+; Logic element usage by number of LUT inputs ;              ;
+;     -- 4 input functions                    ; 12161        ;
+;     -- 3 input functions                    ; 770          ;
+;     -- <=2 input functions                  ; 909          ;
+;                                             ;              ;
+; Logic elements by mode                      ;              ;
+;     -- normal mode                          ; 13620        ;
+;     -- arithmetic mode                      ; 220          ;
+;                                             ;              ;
+; Total registers                             ; 16522        ;
+;     -- Dedicated logic registers            ; 16522        ;
+;     -- I/O registers                        ; 0            ;
+;                                             ;              ;
+; I/O pins                                    ; 96           ;
+;                                             ;              ;
+; Embedded Multiplier 9-bit elements          ; 4            ;
+;                                             ;              ;
+; Maximum fan-out node                        ; KEY[1]~input ;
+; Maximum fan-out                             ; 16522        ;
+; Total fan-out                               ; 102568       ;
+; Average fan-out                             ; 3.36         ;
++---------------------------------------------+--------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                                                                         ;
++---------------------------------------+---------------------+---------------------------+-------------+--------------+---------+-----------+------+--------------+-----------------------------------------------------------------------------+-------------+--------------+
+; Compilation Hierarchy Node            ; Combinational ALUTs ; Dedicated Logic Registers ; Memory Bits ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; Pins ; Virtual Pins ; Full Hierarchy Name                                                         ; Entity Name ; Library Name ;
++---------------------------------------+---------------------+---------------------------+-------------+--------------+---------+-----------+------+--------------+-----------------------------------------------------------------------------+-------------+--------------+
+; |fpga_top                             ; 13840 (0)           ; 16522 (16)                ; 0           ; 4            ; 0       ; 2         ; 96   ; 0            ; |fpga_top                                                                   ; fpga_top    ; work         ;
+;    |isa16_top:cpu|                    ; 13784 (302)         ; 16506 (10)                ; 0           ; 4            ; 0       ; 2         ; 0    ; 0            ; |fpga_top|isa16_top:cpu                                                     ; isa16_top   ; work         ;
+;       |alu:alu_unit|                  ; 86 (86)             ; 0 (0)                     ; 0           ; 2            ; 0       ; 1         ; 0    ; 0            ; |fpga_top|isa16_top:cpu|alu:alu_unit                                        ; alu         ; work         ;
+;          |lpm_mult:Mult0|             ; 0 (0)               ; 0 (0)                     ; 0           ; 2            ; 0       ; 1         ; 0    ; 0            ; |fpga_top|isa16_top:cpu|alu:alu_unit|lpm_mult:Mult0                         ; lpm_mult    ; work         ;
+;             |mult_7dt:auto_generated| ; 0 (0)               ; 0 (0)                     ; 0           ; 2            ; 0       ; 1         ; 0    ; 0            ; |fpga_top|isa16_top:cpu|alu:alu_unit|lpm_mult:Mult0|mult_7dt:auto_generated ; mult_7dt    ; work         ;
+;       |control:ctrl|                  ; 16 (16)             ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |fpga_top|isa16_top:cpu|control:ctrl                                        ; control     ; work         ;
+;       |dmem:dm|                       ; 12019 (12019)       ; 16384 (16384)             ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |fpga_top|isa16_top:cpu|dmem:dm                                             ; dmem        ; work         ;
+;       |fpu:fpu_unit|                  ; 1153 (1153)         ; 0 (0)                     ; 0           ; 2            ; 0       ; 1         ; 0    ; 0            ; |fpga_top|isa16_top:cpu|fpu:fpu_unit                                        ; fpu         ; work         ;
+;          |lpm_mult:Mult0|             ; 0 (0)               ; 0 (0)                     ; 0           ; 2            ; 0       ; 1         ; 0    ; 0            ; |fpga_top|isa16_top:cpu|fpu:fpu_unit|lpm_mult:Mult0                         ; lpm_mult    ; work         ;
+;             |mult_sct:auto_generated| ; 0 (0)               ; 0 (0)                     ; 0           ; 2            ; 0       ; 1         ; 0    ; 0            ; |fpga_top|isa16_top:cpu|fpu:fpu_unit|lpm_mult:Mult0|mult_sct:auto_generated ; mult_sct    ; work         ;
+;       |imem:im|                       ; 14 (14)             ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |fpga_top|isa16_top:cpu|imem:im                                             ; imem        ; work         ;
+;       |regfile:rf|                    ; 194 (194)           ; 112 (112)                 ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |fpga_top|isa16_top:cpu|regfile:rf                                          ; regfile     ; work         ;
+;    |seven_seg:h0|                     ; 7 (7)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |fpga_top|seven_seg:h0                                                      ; seven_seg   ; work         ;
+;    |seven_seg:h1|                     ; 7 (7)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |fpga_top|seven_seg:h1                                                      ; seven_seg   ; work         ;
+;    |seven_seg:h2|                     ; 7 (7)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |fpga_top|seven_seg:h2                                                      ; seven_seg   ; work         ;
+;    |seven_seg:h3|                     ; 7 (7)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |fpga_top|seven_seg:h3                                                      ; seven_seg   ; work         ;
+;    |seven_seg:h4|                     ; 7 (7)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |fpga_top|seven_seg:h4                                                      ; seven_seg   ; work         ;
+;    |seven_seg:h5|                     ; 7 (7)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |fpga_top|seven_seg:h5                                                      ; seven_seg   ; work         ;
+;    |seven_seg:h6|                     ; 7 (7)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |fpga_top|seven_seg:h6                                                      ; seven_seg   ; work         ;
+;    |seven_seg:h7|                     ; 7 (7)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |fpga_top|seven_seg:h7                                                      ; seven_seg   ; work         ;
++---------------------------------------+---------------------+---------------------------+-------------+--------------+---------+-----------+------+--------------+-----------------------------------------------------------------------------+-------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
++-----------------------------------------------------+
+; Analysis & Synthesis DSP Block Usage Summary        ;
++---------------------------------------+-------------+
+; Statistic                             ; Number Used ;
++---------------------------------------+-------------+
+; Simple Multipliers (9-bit)            ; 0           ;
+; Simple Multipliers (18-bit)           ; 2           ;
+; Embedded Multiplier Blocks            ; --          ;
+; Embedded Multiplier 9-bit elements    ; 4           ;
+; Signed Embedded Multipliers           ; 0           ;
+; Unsigned Embedded Multipliers         ; 2           ;
+; Mixed Sign Embedded Multipliers       ; 0           ;
+; Variable Sign Embedded Multipliers    ; 0           ;
+; Dedicated Input Shift Register Chains ; 0           ;
++---------------------------------------+-------------+
+Note: number of Embedded Multiplier Blocks used is only available after a successful fit.
+
+
++--------------------------------------------------------------------------------------+
+; Registers Removed During Synthesis                                                   ;
++----------------------------------------+---------------------------------------------+
+; Register name                          ; Reason for Removal                          ;
++----------------------------------------+---------------------------------------------+
+; isa16_top:cpu|regfile:rf|regs[0][0]    ; Stuck at GND due to stuck port clock_enable ;
+; isa16_top:cpu|regfile:rf|regs[0][1]    ; Stuck at GND due to stuck port clock_enable ;
+; isa16_top:cpu|regfile:rf|regs[0][2]    ; Stuck at GND due to stuck port clock_enable ;
+; isa16_top:cpu|regfile:rf|regs[0][3]    ; Stuck at GND due to stuck port clock_enable ;
+; isa16_top:cpu|regfile:rf|regs[0][4]    ; Stuck at GND due to stuck port clock_enable ;
+; isa16_top:cpu|regfile:rf|regs[0][5]    ; Stuck at GND due to stuck port clock_enable ;
+; isa16_top:cpu|regfile:rf|regs[0][6]    ; Stuck at GND due to stuck port clock_enable ;
+; isa16_top:cpu|regfile:rf|regs[0][7]    ; Stuck at GND due to stuck port clock_enable ;
+; isa16_top:cpu|regfile:rf|regs[0][8]    ; Stuck at GND due to stuck port clock_enable ;
+; isa16_top:cpu|regfile:rf|regs[0][9]    ; Stuck at GND due to stuck port clock_enable ;
+; isa16_top:cpu|regfile:rf|regs[0][10]   ; Stuck at GND due to stuck port clock_enable ;
+; isa16_top:cpu|regfile:rf|regs[0][11]   ; Stuck at GND due to stuck port clock_enable ;
+; isa16_top:cpu|regfile:rf|regs[0][12]   ; Stuck at GND due to stuck port clock_enable ;
+; isa16_top:cpu|regfile:rf|regs[0][13]   ; Stuck at GND due to stuck port clock_enable ;
+; isa16_top:cpu|regfile:rf|regs[0][14]   ; Stuck at GND due to stuck port clock_enable ;
+; isa16_top:cpu|regfile:rf|regs[0][15]   ; Stuck at GND due to stuck port clock_enable ;
+; Total Number of Removed Registers = 16 ;                                             ;
++----------------------------------------+---------------------------------------------+
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 16522 ;
+; Number of registers using Synchronous Clear  ; 0     ;
+; Number of registers using Synchronous Load   ; 0     ;
+; Number of registers using Asynchronous Clear ; 138   ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 16522 ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++--------------------------------------------------+
+; Inverted Register Statistics                     ;
++----------------------------------------+---------+
+; Inverted Register                      ; Fan out ;
++----------------------------------------+---------+
+; isa16_top:cpu|PC[5]                    ; 4       ;
+; Total number of inverted registers = 1 ;         ;
++----------------------------------------+---------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                                   ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+----------------------------------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                         ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+----------------------------------------------------+
+; 4:1                ; 9 bits    ; 18 LEs        ; 18 LEs               ; 0 LEs                  ; Yes        ; |fpga_top|isa16_top:cpu|PC[1]                      ;
+; 4:1                ; 16 bits   ; 32 LEs        ; 32 LEs               ; 0 LEs                  ; No         ; |fpga_top|isa16_top:cpu|fpu:fpu_unit|add_small[9]  ;
+; 4:1                ; 16 bits   ; 32 LEs        ; 32 LEs               ; 0 LEs                  ; No         ; |fpga_top|isa16_top:cpu|fpu:fpu_unit|add_small[41] ;
+; 4:1                ; 10 bits   ; 20 LEs        ; 20 LEs               ; 0 LEs                  ; No         ; |fpga_top|isa16_top:cpu|fpu:fpu_unit|add_small[25] ;
+; 8:1                ; 15 bits   ; 75 LEs        ; 30 LEs               ; 45 LEs                 ; No         ; |fpga_top|isa16_top:cpu|alu:alu_unit|Mux4          ;
+; 9:1                ; 16 bits   ; 96 LEs        ; 96 LEs               ; 0 LEs                  ; No         ; |fpga_top|isa16_top:cpu|regfile:rf|ReadData1[6]    ;
+; 9:1                ; 16 bits   ; 96 LEs        ; 96 LEs               ; 0 LEs                  ; No         ; |fpga_top|isa16_top:cpu|regfile:rf|ReadData2[3]    ;
+; 7:1                ; 2 bits    ; 8 LEs         ; 2 LEs                ; 6 LEs                  ; No         ; |fpga_top|isa16_top:cpu|fpu:fpu_unit|msb           ;
+; 13:1               ; 2 bits    ; 16 LEs        ; 10 LEs               ; 6 LEs                  ; No         ; |fpga_top|isa16_top:cpu|fpu:fpu_unit|sig           ;
+; 14:1               ; 2 bits    ; 18 LEs        ; 10 LEs               ; 8 LEs                  ; No         ; |fpga_top|isa16_top:cpu|fpu:fpu_unit|sig           ;
+; 15:1               ; 2 bits    ; 20 LEs        ; 10 LEs               ; 10 LEs                 ; No         ; |fpga_top|isa16_top:cpu|fpu:fpu_unit|sig           ;
+; 22:1               ; 2 bits    ; 28 LEs        ; 2 LEs                ; 26 LEs                 ; No         ; |fpga_top|isa16_top:cpu|fpu:fpu_unit|msb           ;
+; 28:1               ; 5 bits    ; 90 LEs        ; 70 LEs               ; 20 LEs                 ; No         ; |fpga_top|isa16_top:cpu|Mux5                       ;
+; 30:1               ; 10 bits   ; 200 LEs       ; 100 LEs              ; 100 LEs                ; No         ; |fpga_top|isa16_top:cpu|Mux8                       ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+----------------------------------------------------+
+
+
++--------------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: isa16_top:cpu|alu:alu_unit|lpm_mult:Mult0 ;
++------------------------------------------------+--------------+----------------------------+
+; Parameter Name                                 ; Value        ; Type                       ;
++------------------------------------------------+--------------+----------------------------+
+; AUTO_CARRY_CHAINS                              ; ON           ; AUTO_CARRY                 ;
+; IGNORE_CARRY_BUFFERS                           ; OFF          ; IGNORE_CARRY               ;
+; AUTO_CASCADE_CHAINS                            ; ON           ; AUTO_CASCADE               ;
+; IGNORE_CASCADE_BUFFERS                         ; OFF          ; IGNORE_CASCADE             ;
+; LPM_WIDTHA                                     ; 16           ; Untyped                    ;
+; LPM_WIDTHB                                     ; 16           ; Untyped                    ;
+; LPM_WIDTHP                                     ; 32           ; Untyped                    ;
+; LPM_WIDTHR                                     ; 32           ; Untyped                    ;
+; LPM_WIDTHS                                     ; 1            ; Untyped                    ;
+; LPM_REPRESENTATION                             ; UNSIGNED     ; Untyped                    ;
+; LPM_PIPELINE                                   ; 0            ; Untyped                    ;
+; LATENCY                                        ; 0            ; Untyped                    ;
+; INPUT_A_IS_CONSTANT                            ; NO           ; Untyped                    ;
+; INPUT_B_IS_CONSTANT                            ; NO           ; Untyped                    ;
+; USE_EAB                                        ; OFF          ; Untyped                    ;
+; MAXIMIZE_SPEED                                 ; 6            ; Untyped                    ;
+; DEVICE_FAMILY                                  ; Cyclone IV E ; Untyped                    ;
+; CARRY_CHAIN                                    ; MANUAL       ; Untyped                    ;
+; APEX20K_TECHNOLOGY_MAPPER                      ; LUT          ; TECH_MAPPER_APEX20K        ;
+; DEDICATED_MULTIPLIER_CIRCUITRY                 ; AUTO         ; Untyped                    ;
+; DEDICATED_MULTIPLIER_MIN_INPUT_WIDTH_FOR_AUTO  ; 0            ; Untyped                    ;
+; DEDICATED_MULTIPLIER_MIN_OUTPUT_WIDTH_FOR_AUTO ; 0            ; Untyped                    ;
+; CBXI_PARAMETER                                 ; mult_7dt     ; Untyped                    ;
+; INPUT_A_FIXED_VALUE                            ; Bx           ; Untyped                    ;
+; INPUT_B_FIXED_VALUE                            ; Bx           ; Untyped                    ;
+; USE_AHDL_IMPLEMENTATION                        ; OFF          ; Untyped                    ;
++------------------------------------------------+--------------+----------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: isa16_top:cpu|fpu:fpu_unit|lpm_mult:Mult0 ;
++------------------------------------------------+--------------+----------------------------+
+; Parameter Name                                 ; Value        ; Type                       ;
++------------------------------------------------+--------------+----------------------------+
+; AUTO_CARRY_CHAINS                              ; ON           ; AUTO_CARRY                 ;
+; IGNORE_CARRY_BUFFERS                           ; OFF          ; IGNORE_CARRY               ;
+; AUTO_CASCADE_CHAINS                            ; ON           ; AUTO_CASCADE               ;
+; IGNORE_CASCADE_BUFFERS                         ; OFF          ; IGNORE_CASCADE             ;
+; LPM_WIDTHA                                     ; 11           ; Untyped                    ;
+; LPM_WIDTHB                                     ; 11           ; Untyped                    ;
+; LPM_WIDTHP                                     ; 22           ; Untyped                    ;
+; LPM_WIDTHR                                     ; 22           ; Untyped                    ;
+; LPM_WIDTHS                                     ; 1            ; Untyped                    ;
+; LPM_REPRESENTATION                             ; UNSIGNED     ; Untyped                    ;
+; LPM_PIPELINE                                   ; 0            ; Untyped                    ;
+; LATENCY                                        ; 0            ; Untyped                    ;
+; INPUT_A_IS_CONSTANT                            ; NO           ; Untyped                    ;
+; INPUT_B_IS_CONSTANT                            ; NO           ; Untyped                    ;
+; USE_EAB                                        ; OFF          ; Untyped                    ;
+; MAXIMIZE_SPEED                                 ; 6            ; Untyped                    ;
+; DEVICE_FAMILY                                  ; Cyclone IV E ; Untyped                    ;
+; CARRY_CHAIN                                    ; MANUAL       ; Untyped                    ;
+; APEX20K_TECHNOLOGY_MAPPER                      ; LUT          ; TECH_MAPPER_APEX20K        ;
+; DEDICATED_MULTIPLIER_CIRCUITRY                 ; AUTO         ; Untyped                    ;
+; DEDICATED_MULTIPLIER_MIN_INPUT_WIDTH_FOR_AUTO  ; 0            ; Untyped                    ;
+; DEDICATED_MULTIPLIER_MIN_OUTPUT_WIDTH_FOR_AUTO ; 0            ; Untyped                    ;
+; CBXI_PARAMETER                                 ; mult_sct     ; Untyped                    ;
+; INPUT_A_FIXED_VALUE                            ; Bx           ; Untyped                    ;
+; INPUT_B_FIXED_VALUE                            ; Bx           ; Untyped                    ;
+; USE_AHDL_IMPLEMENTATION                        ; OFF          ; Untyped                    ;
++------------------------------------------------+--------------+----------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------------+
+; lpm_mult Parameter Settings by Entity Instance                                    ;
++---------------------------------------+-------------------------------------------+
+; Name                                  ; Value                                     ;
++---------------------------------------+-------------------------------------------+
+; Number of entity instances            ; 2                                         ;
+; Entity Instance                       ; isa16_top:cpu|alu:alu_unit|lpm_mult:Mult0 ;
+;     -- LPM_WIDTHA                     ; 16                                        ;
+;     -- LPM_WIDTHB                     ; 16                                        ;
+;     -- LPM_WIDTHP                     ; 32                                        ;
+;     -- LPM_REPRESENTATION             ; UNSIGNED                                  ;
+;     -- INPUT_A_IS_CONSTANT            ; NO                                        ;
+;     -- INPUT_B_IS_CONSTANT            ; NO                                        ;
+;     -- USE_EAB                        ; OFF                                       ;
+;     -- DEDICATED_MULTIPLIER_CIRCUITRY ; AUTO                                      ;
+;     -- INPUT_A_FIXED_VALUE            ; Bx                                        ;
+;     -- INPUT_B_FIXED_VALUE            ; Bx                                        ;
+; Entity Instance                       ; isa16_top:cpu|fpu:fpu_unit|lpm_mult:Mult0 ;
+;     -- LPM_WIDTHA                     ; 11                                        ;
+;     -- LPM_WIDTHB                     ; 11                                        ;
+;     -- LPM_WIDTHP                     ; 22                                        ;
+;     -- LPM_REPRESENTATION             ; UNSIGNED                                  ;
+;     -- INPUT_A_IS_CONSTANT            ; NO                                        ;
+;     -- INPUT_B_IS_CONSTANT            ; NO                                        ;
+;     -- USE_EAB                        ; OFF                                       ;
+;     -- DEDICATED_MULTIPLIER_CIRCUITRY ; AUTO                                      ;
+;     -- INPUT_A_FIXED_VALUE            ; Bx                                        ;
+;     -- INPUT_B_FIXED_VALUE            ; Bx                                        ;
++---------------------------------------+-------------------------------------------+
+
+
++-----------------------------------------------------+
+; Post-Synthesis Netlist Statistics for Top Partition ;
++-----------------------+-----------------------------+
+; Type                  ; Count                       ;
++-----------------------+-----------------------------+
+; boundary_port         ; 96                          ;
+; cycloneiii_ff         ; 16522                       ;
+;     ENA               ; 16384                       ;
+;     ENA CLR           ; 138                         ;
+; cycloneiii_lcell_comb ; 13850                       ;
+;     arith             ; 220                         ;
+;         1 data inputs ; 1                           ;
+;         2 data inputs ; 51                          ;
+;         3 data inputs ; 168                         ;
+;     normal            ; 13630                       ;
+;         0 data inputs ; 7                           ;
+;         1 data inputs ; 14                          ;
+;         2 data inputs ; 846                         ;
+;         3 data inputs ; 602                         ;
+;         4 data inputs ; 12161                       ;
+; cycloneiii_mac_mult   ; 2                           ;
+; cycloneiii_mac_out    ; 2                           ;
+;                       ;                             ;
+; Max LUT depth         ; 47.70                       ;
+; Average LUT depth     ; 15.22                       ;
++-----------------------+-----------------------------+
+
+
++-------------------------------+
+; Elapsed Time Per Partition    ;
++----------------+--------------+
+; Partition Name ; Elapsed Time ;
++----------------+--------------+
+; Top            ; 00:00:31     ;
++----------------+--------------+
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus Prime Analysis & Synthesis
+    Info: Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+    Info: Processing started: Mon Nov 30 12:33:47 2026
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off isa16_fpga -c fpga_top
+Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
+Info (20030): Parallel compilation is enabled and will use 12 of the 12 processors detected
+Info (12021): Found 1 design units, including 1 entities, in source file fpga/seven_seg.sv
+    Info (12023): Found entity 1: seven_seg File: C:/bs0207isa/isa16_fpga/fpga/seven_seg.sv Line: 4
+Info (12021): Found 1 design units, including 1 entities, in source file fpga/fpga_top.sv
+    Info (12023): Found entity 1: fpga_top File: C:/bs0207isa/isa16_fpga/fpga/fpga_top.sv Line: 5
+Info (12021): Found 1 design units, including 1 entities, in source file src/regfile.sv
+    Info (12023): Found entity 1: regfile File: C:/bs0207isa/isa16_fpga/src/regfile.sv Line: 5
+Info (12021): Found 1 design units, including 1 entities, in source file src/isa16_top.sv
+    Info (12023): Found entity 1: isa16_top File: C:/bs0207isa/isa16_fpga/src/isa16_top.sv Line: 5
+Info (12021): Found 1 design units, including 1 entities, in source file src/imem.sv
+    Info (12023): Found entity 1: imem File: C:/bs0207isa/isa16_fpga/src/imem.sv Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file src/fpu.sv
+    Info (12023): Found entity 1: fpu File: C:/bs0207isa/isa16_fpga/src/fpu.sv Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file src/dmem.sv
+    Info (12023): Found entity 1: dmem File: C:/bs0207isa/isa16_fpga/src/dmem.sv Line: 4
+Info (12021): Found 1 design units, including 1 entities, in source file src/control.sv
+    Info (12023): Found entity 1: control File: C:/bs0207isa/isa16_fpga/src/control.sv Line: 4
+Info (12021): Found 1 design units, including 1 entities, in source file src/alu.sv
+    Info (12023): Found entity 1: alu File: C:/bs0207isa/isa16_fpga/src/alu.sv Line: 3
+Info (12127): Elaborating entity "fpga_top" for the top level hierarchy
+Info (12128): Elaborating entity "isa16_top" for hierarchy "isa16_top:cpu" File: C:/bs0207isa/isa16_fpga/fpga/fpga_top.sv Line: 32
+Info (12128): Elaborating entity "imem" for hierarchy "isa16_top:cpu|imem:im" File: C:/bs0207isa/isa16_fpga/src/isa16_top.sv Line: 62
+Warning (10850): Verilog HDL warning at imem.sv(12): number of words (15) in memory file does not match the number of elements in the address range [0:1023] File: C:/bs0207isa/isa16_fpga/src/imem.sv Line: 12
+Warning (10030): Net "mem.data_a" at imem.sv(8) has no driver or initial value, using a default initial value '0' File: C:/bs0207isa/isa16_fpga/src/imem.sv Line: 8
+Warning (10030): Net "mem.waddr_a" at imem.sv(8) has no driver or initial value, using a default initial value '0' File: C:/bs0207isa/isa16_fpga/src/imem.sv Line: 8
+Warning (10030): Net "mem.we_a" at imem.sv(8) has no driver or initial value, using a default initial value '0' File: C:/bs0207isa/isa16_fpga/src/imem.sv Line: 8
+Info (12128): Elaborating entity "control" for hierarchy "isa16_top:cpu|control:ctrl" File: C:/bs0207isa/isa16_fpga/src/isa16_top.sv Line: 83
+Info (12128): Elaborating entity "regfile" for hierarchy "isa16_top:cpu|regfile:rf" File: C:/bs0207isa/isa16_fpga/src/isa16_top.sv Line: 99
+Info (12128): Elaborating entity "alu" for hierarchy "isa16_top:cpu|alu:alu_unit" File: C:/bs0207isa/isa16_fpga/src/isa16_top.sv Line: 111
+Info (12128): Elaborating entity "fpu" for hierarchy "isa16_top:cpu|fpu:fpu_unit" File: C:/bs0207isa/isa16_fpga/src/isa16_top.sv Line: 119
+Warning (10764): Verilog HDL warning at fpu.sv(71): converting signed shift amount to unsigned File: C:/bs0207isa/isa16_fpga/src/fpu.sv Line: 71
+Warning (10230): Verilog HDL assignment warning at fpu.sv(71): truncated value with size 64 to match size of target (11) File: C:/bs0207isa/isa16_fpga/src/fpu.sv Line: 71
+Warning (10764): Verilog HDL warning at fpu.sv(80): converting signed shift amount to unsigned File: C:/bs0207isa/isa16_fpga/src/fpu.sv Line: 80
+Warning (10230): Verilog HDL assignment warning at fpu.sv(80): truncated value with size 64 to match size of target (11) File: C:/bs0207isa/isa16_fpga/src/fpu.sv Line: 80
+Info (12128): Elaborating entity "dmem" for hierarchy "isa16_top:cpu|dmem:dm" File: C:/bs0207isa/isa16_fpga/src/isa16_top.sv Line: 132
+Warning (10850): Verilog HDL warning at dmem.sv(21): number of words (2) in memory file does not match the number of elements in the address range [0:1023] File: C:/bs0207isa/isa16_fpga/src/dmem.sv Line: 21
+Info (12128): Elaborating entity "seven_seg" for hierarchy "seven_seg:h7" File: C:/bs0207isa/isa16_fpga/fpga/fpga_top.sv Line: 49
+Info (276014): Found 2 instances of uninferred RAM logic
+    Info (276007): RAM logic "isa16_top:cpu|imem:im|mem" is uninferred due to asynchronous read logic File: C:/bs0207isa/isa16_fpga/src/imem.sv Line: 8
+    Info (276007): RAM logic "isa16_top:cpu|dmem:dm|mem" is uninferred due to asynchronous read logic File: C:/bs0207isa/isa16_fpga/src/dmem.sv Line: 13
+Warning (127007): Memory Initialization File or Hexadecimal (Intel-Format) File "C:/bs0207isa/isa16_fpga/db/fpga_top.ram0_imem_37c714.hdl.mif" contains "don't care" values -- overwriting them with 0s
+Info (278001): Inferred 2 megafunctions from design logic
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "isa16_top:cpu|alu:alu_unit|Mult0" File: C:/bs0207isa/isa16_fpga/src/alu.sv Line: 18
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "isa16_top:cpu|fpu:fpu_unit|Mult0" File: C:/bs0207isa/isa16_fpga/src/fpu.sv Line: 155
+Info (12130): Elaborated megafunction instantiation "isa16_top:cpu|alu:alu_unit|lpm_mult:Mult0" File: C:/bs0207isa/isa16_fpga/src/alu.sv Line: 18
+Info (12133): Instantiated megafunction "isa16_top:cpu|alu:alu_unit|lpm_mult:Mult0" with the following parameter: File: C:/bs0207isa/isa16_fpga/src/alu.sv Line: 18
+    Info (12134): Parameter "LPM_WIDTHA" = "16"
+    Info (12134): Parameter "LPM_WIDTHB" = "16"
+    Info (12134): Parameter "LPM_WIDTHP" = "32"
+    Info (12134): Parameter "LPM_WIDTHR" = "32"
+    Info (12134): Parameter "LPM_WIDTHS" = "1"
+    Info (12134): Parameter "LPM_REPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "INPUT_A_IS_CONSTANT" = "NO"
+    Info (12134): Parameter "INPUT_B_IS_CONSTANT" = "NO"
+    Info (12134): Parameter "MAXIMIZE_SPEED" = "6"
+Info (12021): Found 1 design units, including 1 entities, in source file db/mult_7dt.tdf
+    Info (12023): Found entity 1: mult_7dt File: C:/bs0207isa/isa16_fpga/db/mult_7dt.tdf Line: 29
+Info (12130): Elaborated megafunction instantiation "isa16_top:cpu|fpu:fpu_unit|lpm_mult:Mult0" File: C:/bs0207isa/isa16_fpga/src/fpu.sv Line: 155
+Info (12133): Instantiated megafunction "isa16_top:cpu|fpu:fpu_unit|lpm_mult:Mult0" with the following parameter: File: C:/bs0207isa/isa16_fpga/src/fpu.sv Line: 155
+    Info (12134): Parameter "LPM_WIDTHA" = "11"
+    Info (12134): Parameter "LPM_WIDTHB" = "11"
+    Info (12134): Parameter "LPM_WIDTHP" = "22"
+    Info (12134): Parameter "LPM_WIDTHR" = "22"
+    Info (12134): Parameter "LPM_WIDTHS" = "1"
+    Info (12134): Parameter "LPM_REPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "INPUT_A_IS_CONSTANT" = "NO"
+    Info (12134): Parameter "INPUT_B_IS_CONSTANT" = "NO"
+    Info (12134): Parameter "MAXIMIZE_SPEED" = "6"
+Info (12021): Found 1 design units, including 1 entities, in source file db/mult_sct.tdf
+    Info (12023): Found entity 1: mult_sct File: C:/bs0207isa/isa16_fpga/db/mult_sct.tdf Line: 29
+Info (13000): Registers with preset signals will power-up high File: C:/bs0207isa/isa16_fpga/src/isa16_top.sv Line: 54
+Info (13003): DEV_CLRn pin will set, and not reset, register with preset signal due to NOT Gate Push-Back
+Warning (13024): Output pins are stuck at VCC or GND
+    Warning (13410): Pin "LEDR[10]" is stuck at GND File: C:/bs0207isa/isa16_fpga/fpga/fpga_top.sv Line: 8
+    Warning (13410): Pin "LEDR[11]" is stuck at GND File: C:/bs0207isa/isa16_fpga/fpga/fpga_top.sv Line: 8
+    Warning (13410): Pin "LEDR[12]" is stuck at GND File: C:/bs0207isa/isa16_fpga/fpga/fpga_top.sv Line: 8
+    Warning (13410): Pin "LEDR[13]" is stuck at GND File: C:/bs0207isa/isa16_fpga/fpga/fpga_top.sv Line: 8
+    Warning (13410): Pin "LEDR[14]" is stuck at GND File: C:/bs0207isa/isa16_fpga/fpga/fpga_top.sv Line: 8
+    Warning (13410): Pin "LEDR[15]" is stuck at GND File: C:/bs0207isa/isa16_fpga/fpga/fpga_top.sv Line: 8
+    Warning (13410): Pin "LEDR[16]" is stuck at GND File: C:/bs0207isa/isa16_fpga/fpga/fpga_top.sv Line: 8
+Info (286030): Timing-Driven Synthesis is running
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
+Warning (21074): Design contains 3 input pin(s) that do not drive logic
+    Warning (15610): No output dependent on input pin "SW[16]" File: C:/bs0207isa/isa16_fpga/fpga/fpga_top.sv Line: 6
+    Warning (15610): No output dependent on input pin "KEY[2]" File: C:/bs0207isa/isa16_fpga/fpga/fpga_top.sv Line: 7
+    Warning (15610): No output dependent on input pin "KEY[3]" File: C:/bs0207isa/isa16_fpga/fpga/fpga_top.sv Line: 7
+Info (21057): Implemented 30450 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 22 input pins
+    Info (21059): Implemented 74 output pins
+    Info (21061): Implemented 30350 logic cells
+    Info (21062): Implemented 4 DSP elements
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 23 warnings
+    Info: Peak virtual memory: 5040 megabytes
+    Info: Processing ended: Mon Nov 30 12:34:26 2026
+    Info: Elapsed time: 00:00:39
+    Info: Total CPU time (on all processors): 00:00:46
+
+

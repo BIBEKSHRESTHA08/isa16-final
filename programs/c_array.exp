@@ -1,0 +1,13 @@
+
+
+// Expected results for c_array.asm
+
+mem 204 001E    // a[4] = 30
+mem 202 005A    // a[2] = 90
+mem 205 0028    // x = 40
+
+reg 5 0202      // address of a[i]
+
+pc 02E
+
+

@@ -1,0 +1,17 @@
+//
+
+// Expected results for smoke.asm
+// format: reg N value | mem address value | pc address  (all hex)
+
+reg 1 1234
+reg 2 0000
+reg 3 1239
+reg 4 0200
+reg 5 1239
+reg 6 000F
+reg 7 00E1
+
+mem 200 1239
+pc 02E
+
+

@@ -1,0 +1,178 @@
+== c_arith
+  16  030  f000  HALT                 
+HALT at PC=030 after 16 cycles
+PC still 030 after 5 more cycles          PASS
+mem[204]    expected 0006   got 0006   PASS
+mem[205]    expected 0005   got 0005   PASS
+mem[206]    expected 0007   got 0007   PASS
+mem[207]    expected fffc   got fffc   PASS
+PC          expected 030    got 030    PASS
+PASS: 6 checks
+== c_array
+  14  02e  f000  HALT                 
+HALT at PC=02e after 14 cycles
+PC still 02e after 5 more cycles          PASS
+mem[204]    expected 001e   got 001e   PASS
+mem[202]    expected 005a   got 005a   PASS
+mem[205]    expected 0028   got 0028   PASS
+reg R5      expected 0202   got 0202   PASS
+PC          expected 02e    got 02e    PASS
+PASS: 6 checks
+== c_compare
+  62  02e  f000  HALT                 
+HALT at PC=02e after 62 cycles
+PC still 02e after 5 more cycles          PASS
+mem[200]    expected 0000   got 0000   PASS
+mem[201]    expected 0001   got 0001   PASS
+mem[202]    expected 0001   got 0001   PASS
+mem[203]    expected 0001   got 0001   PASS
+mem[204]    expected 0000   got 0000   PASS
+mem[205]    expected 0000   got 0000   PASS
+mem[206]    expected 0001   got 0001   PASS
+mem[207]    expected 0000   got 0000   PASS
+mem[208]    expected 0000   got 0000   PASS
+mem[209]    expected 0001   got 0001   PASS
+mem[20a]    expected 0000   got 0000   PASS
+mem[20b]    expected 0001   got 0001   PASS
+mem[20c]    expected 0000   got 0000   PASS
+mem[20d]    expected 0001   got 0001   PASS
+mem[20e]    expected 0000   got 0000   PASS
+mem[20f]    expected 0000   got 0000   PASS
+mem[210]    expected 0001   got 0001   PASS
+mem[211]    expected 0001   got 0001   PASS
+PC          expected 02e    got 02e    PASS
+PASS: 20 checks
+== c_func
+ 103  02e  f000  HALT                 
+HALT at PC=02e after 103 cycles
+PC still 02e after 5 more cycles          PASS
+mem[200]    expected 0016   got 0016   PASS
+mem[201]    expected 000b   got 000b   PASS
+mem[202]    expected 0026   got 0026   PASS
+mem[203]    expected 02d0   got 02d0   PASS
+reg R1      expected 02d0   got 02d0   PASS
+reg R6      expected 0400   got 0400   PASS
+PC          expected 02e    got 02e    PASS
+PASS: 8 checks
+== c_ifelse
+  11  02f  f000  HALT                 
+HALT at PC=02f after 11 cycles
+PC still 02f after 5 more cycles          PASS
+mem[202]    expected 0009   got 0009   PASS
+mem[203]    expected 0001   got 0001   PASS
+PC          expected 02f    got 02f    PASS
+PASS: 4 checks
+== c_loops
+  61  036  f000  HALT                 
+HALT at PC=036 after 61 cycles
+PC still 036 after 5 more cycles          PASS
+mem[200]    expected 000f   got 000f   PASS
+mem[201]    expected 0051   got 0051   PASS
+reg R1      expected 0006   got 0006   PASS
+reg R6      expected 0004   got 0004   PASS
+PC          expected 036    got 036    PASS
+PASS: 6 checks
+== f_arith
+  18  032  f000  HALT                 
+HALT at PC=032 after 18 cycles
+PC still 032 after 5 more cycles          PASS
+mem[200]    expected 3e00   got 3e00   PASS
+mem[201]    expected 4080   got 4080   PASS
+mem[202]    expected 4380   got 4380   PASS
+mem[203]    expected 42c0   got 42c0   PASS
+mem[204]    expected ba00   got ba00   PASS
+mem[205]    expected 0001   got 0001   PASS
+mem[206]    expected 0000   got 0000   PASS
+reg R4      expected be00   got be00   PASS
+PC          expected 032    got 032    PASS
+PASS: 10 checks
+== smoke
+  31  02e  f000  HALT                 
+HALT at PC=02e after 31 cycles
+PC still 02e after 5 more cycles          PASS
+reg R1      expected 1234   got 1234   PASS
+reg R2      expected 0000   got 0000   PASS
+reg R3      expected 1239   got 1239   PASS
+reg R4      expected 0200   got 0200   PASS
+reg R5      expected 1239   got 1239   PASS
+reg R6      expected 000f   got 000f   PASS
+reg R7      expected 00e1   got 00e1   PASS
+mem[200]    expected 1239   got 1239   PASS
+PC          expected 02e    got 02e    PASS
+PASS: 10 checks
+== t_alu
+  39  047  f000  HALT                 
+HALT at PC=047 after 39 cycles
+PC still 047 after 5 more cycles          PASS
+mem[200]    expected 8000   got 8000   PASS
+mem[201]    expected 8002   got 8002   PASS
+mem[202]    expected 00f0   got 00f0   PASS
+mem[203]    expected fff0   got fff0   PASS
+mem[204]    expected 0001   got 0001   PASS
+mem[205]    expected 0000   got 0000   PASS
+mem[206]    expected 0000   got 0000   PASS
+mem[207]    expected 0001   got 0001   PASS
+mem[208]    expected 0000   got 0000   PASS
+mem[209]    expected fe00   got fe00   PASS
+mem[20a]    expected 5f90   got 5f90   PASS
+reg R1      expected 012c   got 012c   PASS
+reg R2      expected 0001   got 0001   PASS
+reg R4      expected fe00   got fe00   PASS
+reg R5      expected 0200   got 0200   PASS
+reg R6      expected fe00   got fe00   PASS
+PC          expected 047    got 047    PASS
+PASS: 18 checks
+== t_branch
+  13  02a  f000  HALT                 
+HALT at PC=02a after 13 cycles
+PC still 02a after 5 more cycles          PASS
+reg R1      expected 000f   got 000f   PASS
+reg R3      expected 0180   got 0180   PASS
+reg R4      expected 0029   got 0029   PASS
+PC          expected 02a    got 02a    PASS
+PASS: 5 checks
+== t_call
+  25  027  f000  HALT                 
+HALT at PC=027 after 25 cycles
+PC still 027 after 5 more cycles          PASS
+reg R1      expected 0025   got 0025   PASS
+reg R4      expected 000a   got 000a   PASS
+reg R5      expected 002f   got 002f   PASS
+reg R6      expected 0400   got 0400   PASS
+mem[3ff]    expected 0026   got 0026   PASS
+PC          expected 027    got 027    PASS
+PASS: 7 checks
+== t_ldi
+  12  02c  f000  HALT                 
+HALT at PC=02c after 12 cycles
+PC still 02c after 5 more cycles          PASS
+reg R1      expected cdef   got cdef   PASS
+reg R2      expected 001f   got 001f   PASS
+reg R3      expected ffe0   got ffe0   PASS
+reg R4      expected 0020   got 0020   PASS
+reg R5      expected 8000   got 8000   PASS
+reg R6      expected ffff   got ffff   PASS
+reg R7      expected ffff   got ffff   PASS
+PC          expected 02c    got 02c    PASS
+PASS: 9 checks
+== t_mem
+  43  032  f000  HALT                 
+HALT at PC=032 after 43 cycles
+PC still 032 after 5 more cycles          PASS
+reg R2      expected 000a   got 000a   PASS
+reg R5      expected 0019   got 0019   PASS
+reg R6      expected 0127   got 0127   PASS
+mem[205]    expected 0127   got 0127   PASS
+mem[224]    expected 0127   got 0127   PASS
+mem[1e5]    expected 0127   got 0127   PASS
+PC          expected 032    got 032    PASS
+PASS: 8 checks
+== t_r0
+   8  028  f000  HALT                 
+HALT at PC=028 after 8 cycles
+PC still 028 after 5 more cycles          PASS
+reg R1      expected 1234   got 1234   PASS
+reg R2      expected 0000   got 0000   PASS
+reg R3      expected 0005   got 0005   PASS
+PC          expected 028    got 028    PASS
+PASS: 5 checks
